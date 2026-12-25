@@ -3,248 +3,398 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
-<title>AYASH PANELS STORE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050d1b">
+<title>Ayash Panels Store</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#040b17;
+--panel:#101f35;
+--line:#263f59;
+--blue:#078cff;
+--cyan:#00dce7;
+--green:#00d5a4;
+--white:#f0f5ff;
+--muted:#91a2b9
+}
+*{box-sizing:border-box}
 body{
-  background:#080d1b;
-  color:#f4f7ff;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+margin:0;color:var(--white);
+font-family:"Trebuchet MS",Arial,sans-serif;
+background:radial-gradient(ellipse at 50% 16%,#0b2946 0,#07172a 38%,#030a15 100%)
 }
-header{
-  padding:22px 16px;
-  background:#101a30;
-  border-bottom:1px solid #203453;
-  text-align:center;
+.topbar{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;padding:18px 22px;background:#050d1bf2;
+border-bottom:1px solid #1b354d
 }
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
 .logo{
-  font-size:25px;
-  font-weight:900;
-  color:#27d9ff;
-  letter-spacing:1px;
+width:58px;height:58px;flex:none;border-radius:50%;
+display:grid;place-items:center;
+background:linear-gradient(135deg,#087dff,#00bde9);
+font:bold 36px Arial;color:white;box-shadow:0 5px 22px #008cff45
 }
-.subtitle{color:#9eabc2;font-size:12px;margin-top:7px}
-.container{max-width:900px;margin:auto;padding:20px 15px}
-.hero{
-  text-align:center;
-  padding:25px 10px;
+.brand-title{font-size:19px;font-weight:1000;letter-spacing:1.5px}
+.brand-sub{font-size:10px;color:var(--cyan);letter-spacing:3.5px;margin-top:4px}
+.store-status{
+border:1px solid #2b425a;border-radius:30px;padding:12px 14px;
+font-size:10px;letter-spacing:.5px;color:#c7d5e7;white-space:nowrap
 }
-.hero h1{font-size:25px;margin-bottom:9px}
-.hero p{font-size:13px;color:#9eabc2}
+.store-status b{color:var(--green);font-size:13px;margin-right:6px}
+.store-status strong{color:var(--cyan);margin-left:7px}
+main{width:min(100%,760px);margin:auto;padding:62px 22px 48px}
+.hero{text-align:center;margin-bottom:50px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:5px;margin:0 0 24px}
+h1{font-size:clamp(29px,6vw,45px);line-height:1.16;margin:0 0 24px;font-weight:1000}
+.highlight{color:#078fff}
+.lead{max-width:660px;margin:0 auto 43px;color:#a3b2c6;font-size:16px;line-height:1.8}
 .search{
-  width:100%;
-  padding:14px;
-  margin:20px 0;
-  border:1px solid #29415f;
-  border-radius:12px;
-  background:#101a30;
-  color:white;
-  outline:none;
-  font-size:14px;
+width:100%;height:84px;border:1px solid #2a4561;border-radius:24px;
+background:#101f35;color:white;padding:0 29px;font-size:17px;outline:none
 }
-.search:focus{border-color:#27d9ff}
-.status{
-  text-align:center;
-  color:#9eabc2;
-  font-size:13px;
-  padding:20px;
+.search::placeholder{color:#8c9bb0}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #078cff18}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.section-head h2{font-size:21px;letter-spacing:1px;margin:0}
+.count{border:1px solid #2b4560;border-radius:30px;padding:12px 17px;color:var(--cyan);font-weight:900;font-size:12px}
+.panel-list{display:grid;gap:22px}
+.panel-card{
+border:1px solid #294660;border-radius:30px;padding:27px;
+background:linear-gradient(145deg,#13263f,#0d1c31);
+box-shadow:0 15px 35px #0003
 }
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:15px;
+.panel-top{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.panel-icon{
+width:98px;height:98px;flex:none;border:1px solid #315b79;
+border-radius:27px;display:grid;place-items:center;
+background:linear-gradient(145deg,#173c5b,#0a1b30);
+color:var(--cyan);font-size:40px;font-weight:1000;overflow:hidden
 }
-.card{
-  background:#111c32;
-  border:1px solid #253a59;
-  border-radius:15px;
-  padding:16px;
+.panel-icon img{width:100%;height:100%;object-fit:cover}
+.panel-name{font-size:21px;font-weight:1000;margin:0 0 9px;overflow-wrap:anywhere}
+.version{font-size:14px;color:#9aabc0}
+.description{color:#9aabc0;font-size:13px;line-height:1.7;margin:0 0 20px}
+.availability{color:var(--green);font-size:13px;font-weight:1000;letter-spacing:2px;margin:0 0 22px}
+.availability:before{content:"●";margin-right:11px}
+.download{
+width:100%;height:78px;border:0;border-radius:23px;
+background:linear-gradient(100deg,#078cff,#00a8e9);
+color:white;font-size:16px;font-weight:1000;letter-spacing:1px;cursor:pointer
 }
-.app-head{display:flex;align-items:center;gap:13px}
-.app-icon{
-  width:58px;height:58px;object-fit:cover;
-  border-radius:13px;background:#20304a;
+.tutorial{
+width:100%;height:68px;margin-top:16px;border:1px solid #243f59;
+border-radius:20px;background:#0b192b;color:#73869d;
+font-size:14px;font-weight:900;letter-spacing:1px
 }
-.app-name{font-size:17px;font-weight:bold}
-.version{font-size:11px;color:#27d9ff;margin-top:5px}
-.description{
-  color:#aebbd0;
-  font-size:13px;
-  line-height:1.5;
-  margin:15px 0;
-  overflow-wrap:anywhere;
-}
-.buttons{display:flex;gap:9px;flex-wrap:wrap}
-.btn{
-  flex:1;
-  min-width:100px;
-  text-align:center;
-  padding:11px 8px;
-  border-radius:9px;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:bold;
-  border:0;
-  cursor:pointer;
-}
-.download{background:#20d6f5;color:#06101c}
-.tutorial{background:#263b59;color:white}
-.getkey{background:#172b47;color:#36dfff;border:1px solid #27d9ff}
+.tutorial.active{color:#b9d5ea;cursor:pointer}
 .empty{
-  text-align:center;
-  padding:35px 15px;
-  background:#111c32;
-  border-radius:14px;
-  color:#aebbd0;
-  font-size:14px;
+padding:34px 20px;text-align:center;border:1px dashed #294660;
+border-radius:25px;color:#93a5bb;font-size:14px;line-height:1.8;
+background:#0b192b88
 }
-footer{
-  text-align:center;
-  padding:25px 12px;
-  color:#687991;
-  font-size:11px;
+footer{text-align:center;color:#60748e;font-size:10px;letter-spacing:3px;padding:0 20px 32px}
+.modal{
+display:none;position:fixed;inset:0;z-index:5;background:#000b;
+align-items:center;justify-content:center;padding:20px
+}
+.modal.open{display:flex}
+.dialog{
+width:min(100%,440px);padding:26px;border:1px solid #31516d;
+border-radius:26px;background:linear-gradient(145deg,#142943,#09182a);
+box-shadow:0 20px 60px #0009
+}
+.dialog h3{text-align:center;font-size:21px;margin:0 0 12px}
+.dialog p{text-align:center;color:#9eafc3;font-size:13px;line-height:1.7}
+.key-input{
+width:100%;height:58px;border:1px solid #34516d;border-radius:15px;
+background:#071426;color:white;padding:0 15px;font-size:15px;
+outline:none;margin:10px 0 14px
+}
+.action{
+width:100%;height:55px;border:0;border-radius:16px;
+font-size:14px;font-weight:1000;cursor:pointer
+}
+.action:disabled{opacity:.55;cursor:wait}
+.verify{background:linear-gradient(100deg,#078cff,#00b5df);color:white}
+.get-key{margin-top:11px;background:#102d41;border:1px solid #1d6577;color:var(--cyan)}
+.cancel{margin-top:9px;background:transparent;color:#8799ae}
+.modal-message{min-height:18px;text-align:center;color:#ff91ad;font-size:12px;margin-top:10px}
+@media(max-width:500px){
+.topbar{padding:15px}
+.logo{width:54px;height:54px;font-size:33px}
+.brand-title{font-size:17px}
+.brand-sub{font-size:9px;letter-spacing:3px}
+.store-status{font-size:9px;padding:10px}
+main{padding:54px 20px 42px}
+.lead{font-size:15px}
+.search{height:78px}
+.panel-card{padding:22px 20px;border-radius:27px}
+.panel-icon{width:96px;height:96px}
+.panel-name{font-size:19px}
+.download{height:78px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">AYASH PANELS STORE</div>
-  <div class="subtitle">PREMIUM PANEL & APK COLLECTION</div>
+<header class="topbar">
+<div class="brand">
+<div class="logo">A</div>
+<div>
+<div class="brand-title">AYASH</div>
+<div class="brand-sub">PANELS STORE</div>
+</div>
+</div>
+<div class="store-status"><b>●</b> STORE <strong id="onlineStatus">CONNECTING</strong></div>
 </header>
 
-<main class="container">
-  <section class="hero">
-    <h1>Welcome To AYASH STORE</h1>
-    <p>Explore our latest panels, tools and applications.</p>
-  </section>
+<main>
+<section class="hero">
+<p class="eyebrow">OFFICIAL DOWNLOAD CENTER</p>
+<h1>WELCOME TO AYASH <span class="highlight">PANELS STORE</span></h1>
+<p class="lead">Explore available panels. Download directly and follow easy tutorials to get started.</p>
+<input class="search" id="search" type="search" placeholder="Search panels..." aria-label="Search panels">
+</section>
 
-  <input
-    type="search"
-    class="search"
-    id="search"
-    placeholder="Search apps and panels..."
-    aria-label="Search apps"
-  >
+<div class="section-head">
+<h2>AVAILABLE PANELS</h2>
+<span class="count" id="count">0 PANELS</span>
+</div>
 
-  <div class="status" id="status">Loading applications...</div>
-  <section class="grid" id="apps"></section>
+<section class="panel-list" id="panelList">
+<div class="empty">Connecting to store server...</div>
+</section>
 </main>
 
-<footer>
-  © <span id="year"></span> AYASH PANELS STORE. All Rights Reserved.
-</footer>
+<footer>AYASH PANELS STORE · OFFICIAL DOWNLOAD CENTER</footer>
+
+<div class="modal" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="dialog">
+<h3 id="modalTitle">ACCESS KEY REQUIRED</h3>
+<p>Enter your access key to continue to the selected panel download.</p>
+<input class="key-input" id="accessKey" placeholder="Enter access key" autocomplete="off">
+<button class="action verify" id="verifyBtn">VERIFY & DOWNLOAD</button>
+<button class="action get-key" id="getKeyBtn">GET KEY ↗</button>
+<button class="action cancel" id="cancelBtn">CANCEL</button>
+<div class="modal-message" id="modalMessage"></div>
+</div>
+</div>
 
 <script>
 const API = "https://ayashsiri-key-api.ayaskanta98.workers.dev";
-const VERIFICATION_URL = "https://ayashsiri.github.io/Ayash-Verification/";
+const GET_KEY_URL = "https://ayashsiri.github.io/Ayash-Verification/";
 
-let allApps = [];
+let allPanels = [];
+let selectedPanel = null;
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+const $ = id => document.getElementById(id);
 
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+function showEmpty(message){
+const box = document.createElement("div");
+box.className = "empty";
+box.textContent = message;
+$("panelList").replaceChildren(box);
 }
 
-function validUrl(value){
-  try{
-    const url = new URL(value);
-    return ["https:","http:"].includes(url.protocol)
-      ? url.href : "";
-  }catch{
-    return "";
-  }
-}
+async function loadPanels(){
+$("onlineStatus").textContent = "CONNECTING";
+showEmpty("Loading published panels...");
 
-function renderApps(list){
-  const container = document.getElementById("apps");
-  const status = document.getElementById("status");
-
-  container.innerHTML = "";
-
-  if(!list.length){
-    status.textContent = "";
-    container.innerHTML =
-      '<div class="empty">No applications available right now.</div>';
-    return;
-  }
-
-  status.textContent = list.length + " applications available";
-
-  list.forEach(app => {
-    const icon = validUrl(app.icon_url);
-    const apk = validUrl(app.apk_url);
-    const tutorial = validUrl(app.tutorial_url);
-
-    const card = document.createElement("article");
-    card.className = "card";
-
-    card.innerHTML = `
-      <div class="app-head">
-        <img class="app-icon"
-          src="${icon || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22%3E%3Crect width=%2260%22 height=%2260%22 rx=%2212%22 fill=%22%231b3450%22/%3E%3Ctext x=%2250%25%22 y=%2255%25%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%2327d9ff%22%3EA%3C/text%3E%3C/svg%3E'}"
-          alt="">
-        <div>
-          <div class="app-name">${safe(app.name)}</div>
-          <div class="version">VERSION: ${safe(app.version || "Latest")}</div>
-        </div>
-      </div>
-
-      <div class="description">${safe(app.description || "Application details coming soon.")}</div>
-
-      <div class="buttons">
-        ${apk ? `<a class="btn download" href="${safe(apk)}" target="_blank" rel="noopener">DOWNLOAD APK</a>` : ""}
-        ${tutorial ? `<a class="btn tutorial" href="${safe(tutorial)}" target="_blank" rel="noopener">TUTORIAL</a>` : ""}
-        <a class="btn getkey" href="${VERIFICATION_URL}" target="_blank" rel="noopener">GET KEY</a>
-      </div>
-    `;
-
-    container.appendChild(card);
-  });
-}
-
-async function loadApps(){
-  const status = document.getElementById("status");
-
-  try{
-    const response = await fetch(API + "/api/apps");
-    if(!response.ok) throw new Error("API request failed");
-
-    const data = await response.json();
-    allApps = Array.isArray(data.apps) ? data.apps : [];
-
-    renderApps(allApps);
-  }catch(error){
-    status.textContent = "Unable to load applications. Please try again.";
-    document.getElementById("apps").innerHTML = "";
-  }
-}
-
-document.getElementById("search").addEventListener("input", event => {
-  const query = event.target.value.toLowerCase().trim();
-
-  renderApps(allApps.filter(app =>
-    [app.name, app.version, app.description]
-      .some(value => String(value || "").toLowerCase().includes(query))
-  ));
+try{
+const response = await fetch(API + "/api/apps",{
+method:"GET",
+cache:"no-store"
 });
 
-loadApps();
-</script>
+if(!response.ok) throw new Error("Server returned " + response.status);
 
+const data = await response.json();
+if(!Array.isArray(data.apps)) throw new Error("Invalid store response");
+
+allPanels = data.apps;
+$("onlineStatus").textContent = "ONLINE";
+renderPanels();
+
+}catch(error){
+$("onlineStatus").textContent = "OFFLINE";
+$("count").textContent = "0 PANELS";
+showEmpty("Unable to connect to store server. Please try again.");
+console.error(error);
+}
+}
+
+function renderPanels(){
+const query = $("search").value.trim().toLowerCase();
+
+const panels = allPanels.filter(panel =>
+[
+panel.name || "",
+panel.version || "",
+panel.description || ""
+].join(" ").toLowerCase().includes(query)
+);
+
+$("count").textContent = panels.length + " PANELS";
+const list = $("panelList");
+list.replaceChildren();
+
+if(!panels.length){
+showEmpty("No panels found or no panels published yet.");
+return;
+}
+
+panels.forEach(panel=>{
+const card = document.createElement("article");
+card.className = "panel-card";
+
+const top = document.createElement("div");
+top.className = "panel-top";
+
+const icon = document.createElement("div");
+icon.className = "panel-icon";
+
+if(panel.icon_url){
+const img = document.createElement("img");
+img.src = panel.icon_url;
+img.alt = panel.name || "Panel";
+img.onerror = ()=>{
+img.remove();
+icon.textContent = (panel.name || "A").charAt(0).toUpperCase();
+};
+icon.appendChild(img);
+}else{
+icon.textContent = (panel.name || "A").charAt(0).toUpperCase();
+}
+
+const info = document.createElement("div");
+const name = document.createElement("div");
+name.className = "panel-name";
+name.textContent = panel.name || "Unnamed Panel";
+
+const version = document.createElement("div");
+version.className = "version";
+version.textContent = "Version: " + (panel.version || "Latest");
+
+info.append(name,version);
+top.append(icon,info);
+
+const description = document.createElement("p");
+description.className = "description";
+description.textContent = panel.description || "";
+
+const availability = document.createElement("div");
+availability.className = "availability";
+availability.textContent = "AVAILABLE NOW";
+
+const download = document.createElement("button");
+download.className = "download";
+download.textContent = "↓ DOWNLOAD";
+download.addEventListener("click",()=>openKeyModal(panel));
+
+const tutorial = document.createElement("button");
+tutorial.className = "tutorial";
+
+if(panel.tutorial_url){
+tutorial.textContent = "HOW TO USE ↗";
+tutorial.classList.add("active");
+tutorial.addEventListener("click",()=>{
+window.open(panel.tutorial_url,"_blank","noopener,noreferrer");
+});
+}else{
+tutorial.textContent = "HOW TO USE · COMING SOON";
+tutorial.disabled = true;
+}
+
+card.append(top,description,availability,download,tutorial);
+list.appendChild(card);
+});
+}
+
+function openKeyModal(panel){
+selectedPanel = panel;
+$("accessKey").value = "";
+$("modalMessage").textContent = "";
+$("modalMessage").style.color = "#ff91ad";
+$("verifyBtn").disabled = false;
+$("verifyBtn").textContent = "VERIFY & DOWNLOAD";
+$("keyModal").classList.add("open");
+}
+
+function closeKeyModal(){
+$("keyModal").classList.remove("open");
+selectedPanel = null;
+}
+
+async function verifyAndDownload(){
+const key = $("accessKey").value.trim();
+const msg = $("modalMessage");
+const button = $("verifyBtn");
+
+if(!key){
+msg.textContent = "Please enter your access key.";
+return;
+}
+
+if(!selectedPanel || !selectedPanel.apk_url){
+msg.textContent = "Panel download link is unavailable.";
+return;
+}
+
+button.disabled = true;
+button.textContent = "VERIFYING...";
+msg.style.color = "#00dce7";
+msg.textContent = "Checking your access key...";
+
+try{
+const response = await fetch(API + "/api/keys/verify",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({key})
+});
+
+const data = await response.json();
+
+if(!response.ok || data.valid !== true){
+throw new Error(data.error || "Invalid or expired key");
+}
+
+msg.style.color = "#00d5a4";
+msg.textContent = "Key verified. Starting download...";
+
+const downloadUrl = selectedPanel.apk_url;
+
+setTimeout(()=>{
+window.location.assign(downloadUrl);
+},700);
+
+}catch(error){
+msg.style.color = "#ff91ad";
+msg.textContent = error.message || "Verification failed.";
+button.disabled = false;
+button.textContent = "VERIFY & DOWNLOAD";
+}
+}
+
+$("search").addEventListener("input",renderPanels);
+$("cancelBtn").addEventListener("click",closeKeyModal);
+$("verifyBtn").addEventListener("click",verifyAndDownload);
+
+$("getKeyBtn").addEventListener("click",()=>{
+window.location.assign(GET_KEY_URL);
+});
+
+$("keyModal").addEventListener("click",event=>{
+if(event.target === $("keyModal")) closeKeyModal();
+});
+
+$("accessKey").addEventListener("keydown",event=>{
+if(event.key === "Enter") verifyAndDownload();
+});
+
+loadPanels();
+</script>
 </body>
-</html>
 </html>
