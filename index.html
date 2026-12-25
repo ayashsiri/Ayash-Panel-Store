@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050d1b">
-<title>Ayash Panels Store</title>
+<title>AYASH PANELS STORE</title>
 
 <style>
 :root{
@@ -16,124 +16,463 @@
 --cyan:#00dce7;
 --green:#00d5a4;
 --white:#f0f5ff;
---muted:#91a2b9
+--muted:#91a2b9;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-margin:0;color:var(--white);
+margin:0;
+min-height:100vh;
+overflow-x:hidden;
+color:var(--white);
 font-family:"Trebuchet MS",Arial,sans-serif;
-background:radial-gradient(ellipse at 50% 16%,#0b2946 0,#07172a 38%,#030a15 100%)
+background:
+radial-gradient(ellipse at 50% 5%,#12365b 0,#091d35 35%,#040b17 78%);
+}
+body:before,body:after{
+content:"";
+position:fixed;
+pointer-events:none;
+z-index:0;
+border-radius:50%;
+filter:blur(3px);
+}
+body:before{
+width:420px;height:420px;
+top:-200px;left:-180px;
+background:radial-gradient(circle,#087dff40,transparent 70%);
+animation:glow 12s infinite alternate;
+}
+body:after{
+width:500px;height:500px;
+right:-250px;top:35%;
+background:radial-gradient(circle,#00dce720,transparent 70%);
+animation:glow 15s infinite alternate-reverse;
+}
+@keyframes glow{
+to{transform:translate(45px,55px) scale(1.2)}
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes entry{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes shine{
+0%{background-position:0%}
+100%{background-position:200%}
+}
+@keyframes pulse{
+50%{box-shadow:0 0 0 7px #00d5a400}
 }
 .topbar{
-display:flex;align-items:center;justify-content:space-between;
-gap:12px;padding:18px 22px;background:#050d1bf2;
-border-bottom:1px solid #1b354d
+position:sticky;
+top:0;
+z-index:4;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:15px 22px;
+background:#050d1bf0;
+border-bottom:1px solid #1b4564;
+backdrop-filter:blur(18px);
+box-shadow:0 8px 30px #0004;
 }
-.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand{
+display:flex;
+align-items:center;
+gap:13px;
+}
 .logo{
-width:58px;height:58px;flex:none;border-radius:50%;
+width:55px;height:55px;
 display:grid;place-items:center;
-background:linear-gradient(135deg,#087dff,#00bde9);
-font:bold 36px Arial;color:white;box-shadow:0 5px 22px #008cff45
+position:relative;
+flex:none;
+border-radius:18px;
+background:linear-gradient(145deg,#078cff,#00c8e8);
+font-size:34px;
+font-weight:1000;
+box-shadow:0 8px 26px #008cff55;
 }
-.brand-title{font-size:19px;font-weight:1000;letter-spacing:1.5px}
-.brand-sub{font-size:10px;color:var(--cyan);letter-spacing:3.5px;margin-top:4px}
+.logo:after{
+content:"";
+position:absolute;
+inset:-5px;
+border:1px solid #00dce755;
+border-radius:22px;
+animation:rotate 18s linear infinite;
+}
+.brand-title{
+font-size:19px;
+font-weight:1000;
+letter-spacing:2px;
+}
+.brand-sub{
+font-size:9px;
+color:var(--cyan);
+letter-spacing:3.5px;
+margin-top:5px;
+}
 .store-status{
-border:1px solid #2b425a;border-radius:30px;padding:12px 14px;
-font-size:10px;letter-spacing:.5px;color:#c7d5e7;white-space:nowrap
+padding:11px 14px;
+border:1px solid #2b5870;
+border-radius:30px;
+background:#0b1d31;
+color:#c7d5e7;
+font-size:10px;
+white-space:nowrap;
 }
-.store-status b{color:var(--green);font-size:13px;margin-right:6px}
-.store-status strong{color:var(--cyan);margin-left:7px}
-main{width:min(100%,760px);margin:auto;padding:62px 22px 48px}
-.hero{text-align:center;margin-bottom:50px}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:5px;margin:0 0 24px}
-h1{font-size:clamp(29px,6vw,45px);line-height:1.16;margin:0 0 24px;font-weight:1000}
-.highlight{color:#078fff}
-.lead{max-width:660px;margin:0 auto 43px;color:#a3b2c6;font-size:16px;line-height:1.8}
+.store-status b{
+color:var(--green);
+animation:pulse 2s infinite;
+}
+.store-status strong{
+color:var(--cyan);
+margin-left:6px;
+}
+main{
+position:relative;
+z-index:1;
+width:min(100%,760px);
+margin:auto;
+padding:55px 22px 45px;
+}
+.hero{
+text-align:center;
+margin-bottom:42px;
+animation:entry .7s ease both;
+}
+.eyebrow{
+display:inline-block;
+padding:10px 16px;
+border:1px solid #1c5970;
+border-radius:30px;
+background:#082238;
+color:var(--cyan);
+font-size:10px;
+font-weight:900;
+letter-spacing:4px;
+margin:0 0 21px;
+}
+h1{
+font-size:clamp(29px,6vw,45px);
+line-height:1.2;
+margin:0 0 19px;
+font-weight:1000;
+}
+.highlight{
+color:transparent;
+background:linear-gradient(90deg,#078fff,#00dce7,#7bbcff,#078fff);
+background-size:200%;
+background-clip:text;
+-webkit-background-clip:text;
+animation:shine 7s linear infinite;
+}
+.lead{
+max-width:620px;
+margin:0 auto 30px;
+color:#a3b6cc;
+font-size:14px;
+line-height:1.8;
+}
 .search{
-width:100%;height:84px;border:1px solid #2a4561;border-radius:24px;
-background:#101f35;color:white;padding:0 29px;font-size:17px;outline:none
+width:100%;
+height:68px;
+border:1px solid #2b506d;
+border-radius:19px;
+background:linear-gradient(145deg,#10243b,#0a192c);
+color:white;
+padding:0 23px;
+font-size:15px;
+outline:none;
+box-shadow:0 14px 35px #0003;
+transition:.25s;
 }
 .search::placeholder{color:#8c9bb0}
-.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #078cff18}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-.section-head h2{font-size:21px;letter-spacing:1px;margin:0}
-.count{border:1px solid #2b4560;border-radius:30px;padding:12px 17px;color:var(--cyan);font-weight:900;font-size:12px}
-.panel-list{display:grid;gap:22px}
+.search:focus{
+border-color:var(--blue);
+box-shadow:0 0 0 4px #078cff18;
+}
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:20px;
+}
+.section-head h2{
+font-size:17px;
+letter-spacing:1.5px;
+margin:0;
+}
+.count{
+padding:10px 14px;
+border:1px solid #2b5870;
+border-radius:30px;
+color:var(--cyan);
+background:#0b2034;
+font-size:10px;
+font-weight:900;
+letter-spacing:1px;
+}
+.panel-list{
+display:grid;
+gap:19px;
+}
 .panel-card{
-border:1px solid #294660;border-radius:30px;padding:27px;
-background:linear-gradient(145deg,#13263f,#0d1c31);
-box-shadow:0 15px 35px #0003
+position:relative;
+overflow:hidden;
+padding:23px;
+border:1px solid #294d69;
+border-radius:25px;
+background:linear-gradient(145deg,#142b46ed,#0a1a2fed);
+box-shadow:0 18px 45px #0004,inset 0 1px #ffffff10;
+animation:entry .55s ease both;
+transition:.25s;
 }
-.panel-top{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.panel-card:before{
+content:"";
+position:absolute;
+top:0;left:0;right:0;
+height:2px;
+background:linear-gradient(90deg,transparent,#078cff,#00dce7,transparent);
+}
+.panel-card:hover{
+transform:translateY(-4px);
+border-color:#34759a;
+box-shadow:0 22px 48px #0005;
+}
+.panel-top{
+display:flex;
+align-items:center;
+gap:17px;
+margin-bottom:18px;
+}
 .panel-icon{
-width:98px;height:98px;flex:none;border:1px solid #315b79;
-border-radius:27px;display:grid;place-items:center;
-background:linear-gradient(145deg,#173c5b,#0a1b30);
-color:var(--cyan);font-size:40px;font-weight:1000;overflow:hidden
+width:78px;height:78px;
+flex:none;
+display:grid;
+place-items:center;
+overflow:hidden;
+border:1px solid #37617e;
+border-radius:22px;
+background:linear-gradient(145deg,#1a4567,#0a1b30);
+color:var(--cyan);
+font-size:34px;
+font-weight:1000;
+box-shadow:0 8px 20px #0003;
 }
-.panel-icon img{width:100%;height:100%;object-fit:cover}
-.panel-name{font-size:21px;font-weight:1000;margin:0 0 9px;overflow-wrap:anywhere}
-.version{font-size:14px;color:#9aabc0}
-.description{color:#9aabc0;font-size:13px;line-height:1.7;margin:0 0 20px}
-.availability{color:var(--green);font-size:13px;font-weight:1000;letter-spacing:2px;margin:0 0 22px}
-.availability:before{content:"●";margin-right:11px}
+.panel-icon img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.panel-name{
+font-size:20px;
+font-weight:1000;
+margin-bottom:8px;
+overflow-wrap:anywhere;
+}
+.version{
+font-size:12px;
+color:#9aabc0;
+}
+.description{
+color:#a4b5c9;
+font-size:13px;
+line-height:1.75;
+margin:0 0 17px;
+}
+.availability{
+color:var(--green);
+font-size:10px;
+font-weight:1000;
+letter-spacing:2px;
+margin-bottom:18px;
+}
+.availability:before{
+content:"●";
+margin-right:9px;
+}
 .download{
-width:100%;height:78px;border:0;border-radius:23px;
-background:linear-gradient(100deg,#078cff,#00a8e9);
-color:white;font-size:16px;font-weight:1000;letter-spacing:1px;cursor:pointer
+width:100%;
+height:61px;
+border:0;
+border-radius:17px;
+background:linear-gradient(100deg,#087bfa,#00aee8,#078cff);
+background-size:200%;
+color:white;
+font-size:13px;
+font-weight:1000;
+letter-spacing:1.4px;
+cursor:pointer;
+box-shadow:0 9px 22px #078cff35;
+transition:.25s;
+}
+.download:hover{
+background-position:100%;
+transform:translateY(-2px);
+box-shadow:0 13px 28px #078cff55;
 }
 .tutorial{
-width:100%;height:68px;margin-top:16px;border:1px solid #243f59;
-border-radius:20px;background:#0b192b;color:#73869d;
-font-size:14px;font-weight:900;letter-spacing:1px
+width:100%;
+height:52px;
+margin-top:12px;
+border:1px solid #294861;
+border-radius:15px;
+background:#0b1b2e;
+color:#71869e;
+font-size:11px;
+font-weight:900;
+letter-spacing:1px;
+transition:.2s;
 }
-.tutorial.active{color:#b9d5ea;cursor:pointer}
+.tutorial.active{
+color:#b9dff2;
+cursor:pointer;
+}
+.tutorial.active:hover{
+border-color:var(--cyan);
+background:#0c2940;
+color:white;
+}
 .empty{
-padding:34px 20px;text-align:center;border:1px dashed #294660;
-border-radius:25px;color:#93a5bb;font-size:14px;line-height:1.8;
-background:#0b192b88
+padding:30px 20px;
+text-align:center;
+border:1px dashed #31516b;
+border-radius:22px;
+color:#9aadc3;
+font-size:13px;
+line-height:1.8;
+background:#0b192b9c;
 }
-footer{text-align:center;color:#60748e;font-size:10px;letter-spacing:3px;padding:0 20px 32px}
+footer{
+position:relative;
+z-index:1;
+text-align:center;
+color:#607c98;
+font-size:9px;
+letter-spacing:2.5px;
+padding:0 20px 28px;
+}
 .modal{
-display:none;position:fixed;inset:0;z-index:5;background:#000b;
-align-items:center;justify-content:center;padding:20px
+display:none;
+position:fixed;
+inset:0;
+z-index:8;
+background:#020711df;
+backdrop-filter:blur(9px);
+align-items:center;
+justify-content:center;
+padding:20px;
 }
-.modal.open{display:flex}
+.modal.open{
+display:flex;
+animation:entry .2s ease;
+}
 .dialog{
-width:min(100%,440px);padding:26px;border:1px solid #31516d;
-border-radius:26px;background:linear-gradient(145deg,#142943,#09182a);
-box-shadow:0 20px 60px #0009
+position:relative;
+overflow:hidden;
+width:min(100%,430px);
+padding:27px;
+border:1px solid #35617f;
+border-radius:25px;
+background:linear-gradient(145deg,#162f4c,#09182a);
+box-shadow:0 25px 80px #000b;
 }
-.dialog h3{text-align:center;font-size:21px;margin:0 0 12px}
-.dialog p{text-align:center;color:#9eafc3;font-size:13px;line-height:1.7}
+.dialog:before{
+content:"";
+position:absolute;
+top:0;left:12%;right:12%;
+height:2px;
+background:linear-gradient(90deg,transparent,#078cff,#00dce7,transparent);
+}
+.dialog h3{
+text-align:center;
+font-size:19px;
+letter-spacing:1px;
+margin:0 0 11px;
+}
+.dialog p{
+text-align:center;
+color:#9eafc3;
+font-size:12px;
+line-height:1.7;
+}
 .key-input{
-width:100%;height:58px;border:1px solid #34516d;border-radius:15px;
-background:#071426;color:white;padding:0 15px;font-size:15px;
-outline:none;margin:10px 0 14px
+width:100%;
+height:55px;
+border:1px solid #345b78;
+border-radius:14px;
+background:#071426;
+color:white;
+padding:0 15px;
+font-size:14px;
+outline:none;
+margin:10px 0 13px;
+}
+.key-input:focus{
+border-color:var(--cyan);
+box-shadow:0 0 0 3px #00dce71a;
 }
 .action{
-width:100%;height:55px;border:0;border-radius:16px;
-font-size:14px;font-weight:1000;cursor:pointer
+width:100%;
+height:52px;
+border:0;
+border-radius:15px;
+font-size:12px;
+font-weight:1000;
+letter-spacing:.8px;
+cursor:pointer;
 }
 .action:disabled{opacity:.55;cursor:wait}
-.verify{background:linear-gradient(100deg,#078cff,#00b5df);color:white}
-.get-key{margin-top:11px;background:#102d41;border:1px solid #1d6577;color:var(--cyan)}
-.cancel{margin-top:9px;background:transparent;color:#8799ae}
-.modal-message{min-height:18px;text-align:center;color:#ff91ad;font-size:12px;margin-top:10px}
+.verify{
+background:linear-gradient(100deg,#078cff,#00b5df);
+color:white;
+}
+.get-key{
+margin-top:10px;
+background:#102d41;
+border:1px solid #1d6577;
+color:var(--cyan);
+}
+.cancel{
+margin-top:8px;
+background:transparent;
+color:#8799ae;
+}
+.modal-message{
+min-height:18px;
+text-align:center;
+color:#ff91ad;
+font-size:11px;
+margin-top:10px;
+}
 @media(max-width:500px){
-.topbar{padding:15px}
-.logo{width:54px;height:54px;font-size:33px}
-.brand-title{font-size:17px}
-.brand-sub{font-size:9px;letter-spacing:3px}
-.store-status{font-size:9px;padding:10px}
-main{padding:54px 20px 42px}
-.lead{font-size:15px}
-.search{height:78px}
-.panel-card{padding:22px 20px;border-radius:27px}
-.panel-icon{width:96px;height:96px}
-.panel-name{font-size:19px}
-.download{height:78px}
+.topbar{padding:13px 15px}
+.logo{width:49px;height:49px;font-size:30px}
+.brand-title{font-size:16px}
+.brand-sub{font-size:8px;letter-spacing:3px}
+.store-status{font-size:8px;padding:9px 10px}
+main{padding:43px 17px 38px}
+.eyebrow{font-size:9px;letter-spacing:3px}
+.lead{font-size:13px}
+.search{height:62px;font-size:14px}
+.section-head h2{font-size:14px}
+.count{font-size:9px;padding:9px 11px}
+.panel-card{padding:19px 17px;border-radius:22px}
+.panel-icon{width:68px;height:68px;font-size:29px}
+.panel-name{font-size:18px}
+.description{font-size:12px}
+.download{height:57px}
+.tutorial{height:49px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important;
+}
 }
 </style>
 </head>
@@ -148,15 +487,22 @@ main{padding:54px 20px 42px}
 <div class="brand-sub">PANELS STORE</div>
 </div>
 </div>
-<div class="store-status"><b>●</b> STORE <strong id="onlineStatus">CONNECTING</strong></div>
+<div class="store-status">
+<b>●</b> STORE
+<strong id="onlineStatus">CONNECTING</strong>
+</div>
 </header>
 
 <main>
 <section class="hero">
 <p class="eyebrow">OFFICIAL DOWNLOAD CENTER</p>
-<h1>WELCOME TO AYASH <span class="highlight">PANELS STORE</span></h1>
-<p class="lead">Explore available panels. Download directly and follow easy tutorials to get started.</p>
-<input class="search" id="search" type="search" placeholder="Search panels..." aria-label="Search panels">
+<h1>WELCOME TO AYASH
+<span class="highlight">PANELS STORE</span></h1>
+<p class="lead">
+Explore available panels. Download directly and follow easy tutorials to get started.
+</p>
+<input class="search" id="search" type="search"
+placeholder="⌕  Search panels..." aria-label="Search panels">
 </section>
 
 <div class="section-head">
@@ -169,14 +515,18 @@ main{padding:54px 20px 42px}
 </section>
 </main>
 
-<footer>AYASH PANELS STORE · OFFICIAL DOWNLOAD CENTER</footer>
+<footer>
+AYASH PANELS STORE · OFFICIAL DOWNLOAD CENTER
+</footer>
 
-<div class="modal" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal" id="keyModal" role="dialog"
+aria-modal="true" aria-labelledby="modalTitle">
 <div class="dialog">
 <h3 id="modalTitle">ACCESS KEY REQUIRED</h3>
 <p>Enter your access key to continue to the selected panel download.</p>
-<input class="key-input" id="accessKey" placeholder="Enter access key" autocomplete="off">
-<button class="action verify" id="verifyBtn">VERIFY & DOWNLOAD</button>
+<input class="key-input" id="accessKey"
+placeholder="Enter access key" autocomplete="off">
+<button class="action verify" id="verifyBtn">VERIFY &amp; DOWNLOAD</button>
 <button class="action get-key" id="getKeyBtn">GET KEY ↗</button>
 <button class="action cancel" id="cancelBtn">CANCEL</button>
 <div class="modal-message" id="modalMessage"></div>
@@ -238,6 +588,7 @@ panel.description || ""
 );
 
 $("count").textContent = panels.length + " PANELS";
+
 const list = $("panelList");
 list.replaceChildren();
 
@@ -260,16 +611,19 @@ if(panel.icon_url){
 const img = document.createElement("img");
 img.src = panel.icon_url;
 img.alt = panel.name || "Panel";
+
 img.onerror = ()=>{
 img.remove();
 icon.textContent = (panel.name || "A").charAt(0).toUpperCase();
 };
+
 icon.appendChild(img);
 }else{
 icon.textContent = (panel.name || "A").charAt(0).toUpperCase();
 }
 
 const info = document.createElement("div");
+
 const name = document.createElement("div");
 name.className = "panel-name";
 name.textContent = panel.name || "Unnamed Panel";
@@ -291,7 +645,7 @@ availability.textContent = "AVAILABLE NOW";
 
 const download = document.createElement("button");
 download.className = "download";
-download.textContent = "↓ DOWNLOAD";
+download.textContent = "↓  DOWNLOAD";
 download.addEventListener("click",()=>openKeyModal(panel));
 
 const tutorial = document.createElement("button");
@@ -321,6 +675,8 @@ $("modalMessage").style.color = "#ff91ad";
 $("verifyBtn").disabled = false;
 $("verifyBtn").textContent = "VERIFY & DOWNLOAD";
 $("keyModal").classList.add("open");
+
+setTimeout(()=>$("accessKey").focus(),100);
 }
 
 function closeKeyModal(){
@@ -392,9 +748,11 @@ if(event.target === $("keyModal")) closeKeyModal();
 
 $("accessKey").addEventListener("keydown",event=>{
 if(event.key === "Enter") verifyAndDownload();
+if(event.key === "Escape") closeKeyModal();
 });
 
 loadPanels();
 </script>
+
 </body>
 </html>
