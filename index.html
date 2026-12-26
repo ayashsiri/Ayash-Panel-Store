@@ -26,428 +26,164 @@ min-height:100vh;
 overflow-x:hidden;
 color:var(--white);
 font-family:"Trebuchet MS",Arial,sans-serif;
-background:
-radial-gradient(ellipse at 50% 5%,#12365b 0,#091d35 35%,#040b17 78%);
+background:radial-gradient(ellipse at 50% 5%,#12365b 0,#091d35 35%,#040b17 78%);
 }
 body:before,body:after{
-content:"";
-position:fixed;
-pointer-events:none;
-z-index:0;
-border-radius:50%;
-filter:blur(3px);
+content:"";position:fixed;pointer-events:none;z-index:0;
+border-radius:50%;filter:blur(3px);
 }
 body:before{
-width:420px;height:420px;
-top:-200px;left:-180px;
+width:420px;height:420px;top:-200px;left:-180px;
 background:radial-gradient(circle,#087dff40,transparent 70%);
 animation:glow 12s infinite alternate;
 }
 body:after{
-width:500px;height:500px;
-right:-250px;top:35%;
+width:500px;height:500px;right:-250px;top:35%;
 background:radial-gradient(circle,#00dce720,transparent 70%);
 animation:glow 15s infinite alternate-reverse;
 }
-@keyframes glow{
-to{transform:translate(45px,55px) scale(1.2)}
-}
+@keyframes glow{to{transform:translate(45px,55px) scale(1.2)}}
 @keyframes rotate{to{transform:rotate(360deg)}}
 @keyframes entry{
 from{opacity:0;transform:translateY(20px)}
 to{opacity:1;transform:translateY(0)}
 }
-@keyframes shine{
-0%{background-position:0%}
-100%{background-position:200%}
-}
-@keyframes pulse{
-50%{box-shadow:0 0 0 7px #00d5a400}
-}
+@keyframes shine{0%{background-position:0%}100%{background-position:200%}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #00d5a400}}
 .topbar{
-position:sticky;
-top:0;
-z-index:4;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-padding:15px 22px;
-background:#050d1bf0;
-border-bottom:1px solid #1b4564;
-backdrop-filter:blur(18px);
-box-shadow:0 8px 30px #0004;
+position:sticky;top:0;z-index:4;display:flex;align-items:center;
+justify-content:space-between;gap:12px;padding:15px 22px;
+background:#050d1bf0;border-bottom:1px solid #1b4564;
+backdrop-filter:blur(18px);box-shadow:0 8px 30px #0004;
 }
-.brand{
-display:flex;
-align-items:center;
-gap:13px;
-}
+.brand{display:flex;align-items:center;gap:13px}
 .logo{
-width:55px;height:55px;
-display:grid;place-items:center;
-position:relative;
-flex:none;
-border-radius:18px;
+width:55px;height:55px;display:grid;place-items:center;
+position:relative;flex:none;border-radius:18px;
 background:linear-gradient(145deg,#078cff,#00c8e8);
-font-size:34px;
-font-weight:1000;
-box-shadow:0 8px 26px #008cff55;
+font-size:34px;font-weight:1000;box-shadow:0 8px 26px #008cff55;
 }
 .logo:after{
-content:"";
-position:absolute;
-inset:-5px;
-border:1px solid #00dce755;
-border-radius:22px;
+content:"";position:absolute;inset:-5px;
+border:1px solid #00dce755;border-radius:22px;
 animation:rotate 18s linear infinite;
 }
-.brand-title{
-font-size:19px;
-font-weight:1000;
-letter-spacing:2px;
-}
-.brand-sub{
-font-size:9px;
-color:var(--cyan);
-letter-spacing:3.5px;
-margin-top:5px;
-}
+.brand-title{font-size:19px;font-weight:1000;letter-spacing:2px}
+.brand-sub{font-size:9px;color:var(--cyan);letter-spacing:3.5px;margin-top:5px}
 .store-status{
-padding:11px 14px;
-border:1px solid #2b5870;
-border-radius:30px;
-background:#0b1d31;
-color:#c7d5e7;
-font-size:10px;
-white-space:nowrap;
+padding:11px 14px;border:1px solid #2b5870;border-radius:30px;
+background:#0b1d31;color:#c7d5e7;font-size:10px;white-space:nowrap;
 }
-.store-status b{
-color:var(--green);
-animation:pulse 2s infinite;
-}
-.store-status strong{
-color:var(--cyan);
-margin-left:6px;
-}
+.store-status b{color:var(--green);animation:pulse 2s infinite}
+.store-status strong{color:var(--cyan);margin-left:6px}
 main{
-position:relative;
-z-index:1;
-width:min(100%,760px);
-margin:auto;
-padding:55px 22px 45px;
+position:relative;z-index:1;width:min(100%,760px);
+margin:auto;padding:55px 22px 45px;
 }
-.hero{
-text-align:center;
-margin-bottom:42px;
-animation:entry .7s ease both;
-}
+.hero{text-align:center;margin-bottom:42px;animation:entry .7s ease both}
 .eyebrow{
-display:inline-block;
-padding:10px 16px;
-border:1px solid #1c5970;
-border-radius:30px;
-background:#082238;
-color:var(--cyan);
-font-size:10px;
-font-weight:900;
-letter-spacing:4px;
-margin:0 0 21px;
+display:inline-block;padding:10px 16px;border:1px solid #1c5970;
+border-radius:30px;background:#082238;color:var(--cyan);
+font-size:10px;font-weight:900;letter-spacing:4px;margin:0 0 21px;
 }
-h1{
-font-size:clamp(29px,6vw,45px);
-line-height:1.2;
-margin:0 0 19px;
-font-weight:1000;
-}
+h1{font-size:clamp(29px,6vw,45px);line-height:1.2;margin:0 0 19px;font-weight:1000}
 .highlight{
-color:transparent;
-background:linear-gradient(90deg,#078fff,#00dce7,#7bbcff,#078fff);
-background-size:200%;
-background-clip:text;
--webkit-background-clip:text;
+color:transparent;background:linear-gradient(90deg,#078fff,#00dce7,#7bbcff,#078fff);
+background-size:200%;background-clip:text;-webkit-background-clip:text;
 animation:shine 7s linear infinite;
 }
-.lead{
-max-width:620px;
-margin:0 auto 30px;
-color:#a3b6cc;
-font-size:14px;
-line-height:1.8;
-}
+.lead{max-width:620px;margin:0 auto 30px;color:#a3b6cc;font-size:14px;line-height:1.8}
 .search{
-width:100%;
-height:68px;
-border:1px solid #2b506d;
-border-radius:19px;
-background:linear-gradient(145deg,#10243b,#0a192c);
-color:white;
-padding:0 23px;
-font-size:15px;
-outline:none;
-box-shadow:0 14px 35px #0003;
-transition:.25s;
+width:100%;height:68px;border:1px solid #2b506d;border-radius:19px;
+background:linear-gradient(145deg,#10243b,#0a192c);color:white;
+padding:0 23px;font-size:15px;outline:none;box-shadow:0 14px 35px #0003;transition:.25s;
 }
 .search::placeholder{color:#8c9bb0}
-.search:focus{
-border-color:var(--blue);
-box-shadow:0 0 0 4px #078cff18;
-}
-.section-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-margin-bottom:20px;
-}
-.section-head h2{
-font-size:17px;
-letter-spacing:1.5px;
-margin:0;
-}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 4px #078cff18}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.section-head h2{font-size:17px;letter-spacing:1.5px;margin:0}
 .count{
-padding:10px 14px;
-border:1px solid #2b5870;
-border-radius:30px;
-color:var(--cyan);
-background:#0b2034;
-font-size:10px;
-font-weight:900;
-letter-spacing:1px;
+padding:10px 14px;border:1px solid #2b5870;border-radius:30px;
+color:var(--cyan);background:#0b2034;font-size:10px;font-weight:900;letter-spacing:1px;
 }
-.panel-list{
-display:grid;
-gap:19px;
-}
+.panel-list{display:grid;gap:19px}
 .panel-card{
-position:relative;
-overflow:hidden;
-padding:23px;
-border:1px solid #294d69;
-border-radius:25px;
-background:linear-gradient(145deg,#142b46ed,#0a1a2fed);
-box-shadow:0 18px 45px #0004,inset 0 1px #ffffff10;
-animation:entry .55s ease both;
-transition:.25s;
+position:relative;overflow:hidden;padding:23px;border:1px solid #294d69;
+border-radius:25px;background:linear-gradient(145deg,#142b46ed,#0a1a2fed);
+box-shadow:0 18px 45px #0004,inset 0 1px #ffffff10;animation:entry .55s ease both;transition:.25s;
 }
 .panel-card:before{
-content:"";
-position:absolute;
-top:0;left:0;right:0;
-height:2px;
+content:"";position:absolute;top:0;left:0;right:0;height:2px;
 background:linear-gradient(90deg,transparent,#078cff,#00dce7,transparent);
 }
-.panel-card:hover{
-transform:translateY(-4px);
-border-color:#34759a;
-box-shadow:0 22px 48px #0005;
-}
-.panel-top{
-display:flex;
-align-items:center;
-gap:17px;
-margin-bottom:18px;
-}
+.panel-card:hover{transform:translateY(-4px);border-color:#34759a;box-shadow:0 22px 48px #0005}
+.panel-top{display:flex;align-items:center;gap:17px;margin-bottom:18px}
 .panel-icon{
-width:78px;height:78px;
-flex:none;
-display:grid;
-place-items:center;
-overflow:hidden;
-border:1px solid #37617e;
-border-radius:22px;
+width:78px;height:78px;flex:none;display:grid;place-items:center;overflow:hidden;
+border:1px solid #37617e;border-radius:22px;
 background:linear-gradient(145deg,#1a4567,#0a1b30);
-color:var(--cyan);
-font-size:34px;
-font-weight:1000;
-box-shadow:0 8px 20px #0003;
+color:var(--cyan);font-size:34px;font-weight:1000;box-shadow:0 8px 20px #0003;
 }
-.panel-icon img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-.panel-name{
-font-size:20px;
-font-weight:1000;
-margin-bottom:8px;
-overflow-wrap:anywhere;
-}
-.version{
-font-size:12px;
-color:#9aabc0;
-}
-.description{
-color:#a4b5c9;
-font-size:13px;
-line-height:1.75;
-margin:0 0 17px;
-}
-.availability{
-color:var(--green);
-font-size:10px;
-font-weight:1000;
-letter-spacing:2px;
-margin-bottom:18px;
-}
-.availability:before{
-content:"●";
-margin-right:9px;
-}
+.panel-icon img{width:100%;height:100%;object-fit:cover}
+.panel-name{font-size:20px;font-weight:1000;margin-bottom:8px;overflow-wrap:anywhere}
+.version{font-size:12px;color:#9aabc0}
+.description{color:#a4b5c9;font-size:13px;line-height:1.75;margin:0 0 17px}
+.availability{color:var(--green);font-size:10px;font-weight:1000;letter-spacing:2px;margin-bottom:18px}
+.availability:before{content:"●";margin-right:9px}
 .download{
-width:100%;
-height:61px;
-border:0;
-border-radius:17px;
+width:100%;height:61px;border:0;border-radius:17px;
 background:linear-gradient(100deg,#087bfa,#00aee8,#078cff);
-background-size:200%;
-color:white;
-font-size:13px;
-font-weight:1000;
-letter-spacing:1.4px;
-cursor:pointer;
-box-shadow:0 9px 22px #078cff35;
-transition:.25s;
+background-size:200%;color:white;font-size:13px;font-weight:1000;
+letter-spacing:1.4px;cursor:pointer;box-shadow:0 9px 22px #078cff35;transition:.25s;
 }
-.download:hover{
-background-position:100%;
-transform:translateY(-2px);
-box-shadow:0 13px 28px #078cff55;
-}
+.download:hover{background-position:100%;transform:translateY(-2px);box-shadow:0 13px 28px #078cff55}
 .tutorial{
-width:100%;
-height:52px;
-margin-top:12px;
-border:1px solid #294861;
-border-radius:15px;
-background:#0b1b2e;
-color:#71869e;
-font-size:11px;
-font-weight:900;
-letter-spacing:1px;
-transition:.2s;
+width:100%;height:52px;margin-top:12px;border:1px solid #294861;
+border-radius:15px;background:#0b1b2e;color:#71869e;
+font-size:11px;font-weight:900;letter-spacing:1px;transition:.2s;
 }
-.tutorial.active{
-color:#b9dff2;
-cursor:pointer;
-}
-.tutorial.active:hover{
-border-color:var(--cyan);
-background:#0c2940;
-color:white;
-}
+.tutorial.active{color:#b9dff2;cursor:pointer}
+.tutorial.active:hover{border-color:var(--cyan);background:#0c2940;color:white}
+.tutorial:disabled{opacity:.75;cursor:not-allowed}
 .empty{
-padding:30px 20px;
-text-align:center;
-border:1px dashed #31516b;
-border-radius:22px;
-color:#9aadc3;
-font-size:13px;
-line-height:1.8;
-background:#0b192b9c;
+padding:30px 20px;text-align:center;border:1px dashed #31516b;
+border-radius:22px;color:#9aadc3;font-size:13px;line-height:1.8;background:#0b192b9c;
 }
 footer{
-position:relative;
-z-index:1;
-text-align:center;
-color:#607c98;
-font-size:9px;
-letter-spacing:2.5px;
-padding:0 20px 28px;
+position:relative;z-index:1;text-align:center;color:#607c98;
+font-size:9px;letter-spacing:2.5px;padding:0 20px 28px;
 }
 .modal{
-display:none;
-position:fixed;
-inset:0;
-z-index:8;
-background:#020711df;
-backdrop-filter:blur(9px);
-align-items:center;
-justify-content:center;
-padding:20px;
+display:none;position:fixed;inset:0;z-index:8;background:#020711df;
+backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:20px;
 }
-.modal.open{
-display:flex;
-animation:entry .2s ease;
-}
+.modal.open{display:flex;animation:entry .2s ease}
 .dialog{
-position:relative;
-overflow:hidden;
-width:min(100%,430px);
-padding:27px;
-border:1px solid #35617f;
-border-radius:25px;
-background:linear-gradient(145deg,#162f4c,#09182a);
-box-shadow:0 25px 80px #000b;
+position:relative;overflow:hidden;width:min(100%,430px);padding:27px;
+border:1px solid #35617f;border-radius:25px;
+background:linear-gradient(145deg,#162f4c,#09182a);box-shadow:0 25px 80px #000b;
 }
 .dialog:before{
-content:"";
-position:absolute;
-top:0;left:12%;right:12%;
-height:2px;
+content:"";position:absolute;top:0;left:12%;right:12%;height:2px;
 background:linear-gradient(90deg,transparent,#078cff,#00dce7,transparent);
 }
-.dialog h3{
-text-align:center;
-font-size:19px;
-letter-spacing:1px;
-margin:0 0 11px;
-}
-.dialog p{
-text-align:center;
-color:#9eafc3;
-font-size:12px;
-line-height:1.7;
-}
+.dialog h3{text-align:center;font-size:19px;letter-spacing:1px;margin:0 0 11px}
+.dialog p{text-align:center;color:#9eafc3;font-size:12px;line-height:1.7}
 .key-input{
-width:100%;
-height:55px;
-border:1px solid #345b78;
-border-radius:14px;
-background:#071426;
-color:white;
-padding:0 15px;
-font-size:14px;
-outline:none;
-margin:10px 0 13px;
+width:100%;height:55px;border:1px solid #345b78;border-radius:14px;
+background:#071426;color:white;padding:0 15px;font-size:14px;
+outline:none;margin:10px 0 13px;
 }
-.key-input:focus{
-border-color:var(--cyan);
-box-shadow:0 0 0 3px #00dce71a;
-}
+.key-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00dce71a}
 .action{
-width:100%;
-height:52px;
-border:0;
-border-radius:15px;
-font-size:12px;
-font-weight:1000;
-letter-spacing:.8px;
-cursor:pointer;
+width:100%;height:52px;border:0;border-radius:15px;
+font-size:12px;font-weight:1000;letter-spacing:.8px;cursor:pointer;
 }
 .action:disabled{opacity:.55;cursor:wait}
-.verify{
-background:linear-gradient(100deg,#078cff,#00b5df);
-color:white;
-}
-.get-key{
-margin-top:10px;
-background:#102d41;
-border:1px solid #1d6577;
-color:var(--cyan);
-}
-.cancel{
-margin-top:8px;
-background:transparent;
-color:#8799ae;
-}
-.modal-message{
-min-height:18px;
-text-align:center;
-color:#ff91ad;
-font-size:11px;
-margin-top:10px;
-}
+.verify{background:linear-gradient(100deg,#078cff,#00b5df);color:white}
+.get-key{margin-top:10px;background:#102d41;border:1px solid #1d6577;color:var(--cyan)}
+.cancel{margin-top:8px;background:transparent;color:#8799ae}
+.modal-message{min-height:18px;text-align:center;color:#ff91ad;font-size:11px;margin-top:10px}
 @media(max-width:500px){
 .topbar{padding:13px 15px}
 .logo{width:49px;height:49px;font-size:30px}
@@ -468,17 +204,12 @@ main{padding:43px 17px 38px}
 .tutorial{height:49px}
 }
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation-duration:.01ms!important;
-animation-iteration-count:1!important;
-transition-duration:.01ms!important;
-}
+*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
-
 <header class="topbar">
 <div class="brand">
 <div class="logo">A</div>
@@ -498,11 +229,8 @@ transition-duration:.01ms!important;
 <p class="eyebrow">OFFICIAL DOWNLOAD CENTER</p>
 <h1>WELCOME TO AYASH
 <span class="highlight">PANELS STORE</span></h1>
-<p class="lead">
-Explore available panels. Download directly and follow easy tutorials to get started.
-</p>
-<input class="search" id="search" type="search"
-placeholder="⌕  Search panels..." aria-label="Search panels">
+<p class="lead">Explore available panels. Download directly and follow easy tutorials to get started.</p>
+<input class="search" id="search" type="search" placeholder="⌕  Search panels..." aria-label="Search panels">
 </section>
 
 <div class="section-head">
@@ -515,17 +243,13 @@ placeholder="⌕  Search panels..." aria-label="Search panels">
 </section>
 </main>
 
-<footer>
-AYASH PANELS STORE · OFFICIAL DOWNLOAD CENTER
-</footer>
+<footer>AYASH PANELS STORE · OFFICIAL DOWNLOAD CENTER</footer>
 
-<div class="modal" id="keyModal" role="dialog"
-aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <div class="dialog">
 <h3 id="modalTitle">ACCESS KEY REQUIRED</h3>
 <p>Enter your access key to continue to the selected panel download.</p>
-<input class="key-input" id="accessKey"
-placeholder="Enter access key" autocomplete="off">
+<input class="key-input" id="accessKey" placeholder="Enter access key" autocomplete="off">
 <button class="action verify" id="verifyBtn">VERIFY &amp; DOWNLOAD</button>
 <button class="action get-key" id="getKeyBtn">GET KEY ↗</button>
 <button class="action cancel" id="cancelBtn">CANCEL</button>
@@ -549,6 +273,49 @@ box.textContent = message;
 $("panelList").replaceChildren(box);
 }
 
+/* Validate and read the tutorial URL belonging to this app */
+function getTutorialUrl(panel){
+const raw =
+panel?.tutorial_url ??
+panel?.tutorialUrl ??
+"";
+
+const value = String(raw).trim();
+
+if(!value || value.toLowerCase() === "null" || value.toLowerCase() === "undefined"){
+return "";
+}
+
+try{
+const url = new URL(value);
+
+if(url.protocol !== "https:" && url.protocol !== "http:"){
+return "";
+}
+
+return url.href;
+}catch(error){
+console.warn("Invalid tutorial URL for:",panel?.name,error);
+return "";
+}
+
+/* Open the exact URL saved for the selected app */
+}
+
+function openTutorial(url){
+if(!url) return;
+
+const link = document.createElement("a");
+link.href = url;
+link.target = "_blank";
+link.rel = "noopener noreferrer";
+link.style.display = "none";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+}
+
 async function loadPanels(){
 $("onlineStatus").textContent = "CONNECTING";
 showEmpty("Loading published panels...");
@@ -562,6 +329,7 @@ cache:"no-store"
 if(!response.ok) throw new Error("Server returned " + response.status);
 
 const data = await response.json();
+
 if(!Array.isArray(data.apps)) throw new Error("Invalid store response");
 
 allPanels = data.apps;
@@ -648,14 +416,20 @@ download.className = "download";
 download.textContent = "↓  DOWNLOAD";
 download.addEventListener("click",()=>openKeyModal(panel));
 
+/* Dynamic tutorial button for each individual app */
 const tutorial = document.createElement("button");
 tutorial.className = "tutorial";
+tutorial.type = "button";
 
-if(panel.tutorial_url){
+const tutorialUrl = getTutorialUrl(panel);
+
+if(tutorialUrl){
 tutorial.textContent = "HOW TO USE ↗";
+tutorial.disabled = false;
 tutorial.classList.add("active");
+
 tutorial.addEventListener("click",()=>{
-window.open(panel.tutorial_url,"_blank","noopener,noreferrer");
+openTutorial(tutorialUrl);
 });
 }else{
 tutorial.textContent = "HOW TO USE · COMING SOON";
@@ -753,6 +527,5 @@ if(event.key === "Escape") closeKeyModal();
 
 loadPanels();
 </script>
-
 </body>
 </html>
