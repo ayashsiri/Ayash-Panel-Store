@@ -21,10 +21,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-margin:0;
-min-height:100vh;
-overflow-x:hidden;
-color:var(--white);
+margin:0;min-height:100vh;overflow-x:hidden;color:var(--white);
 font-family:"Trebuchet MS",Arial,sans-serif;
 background:radial-gradient(ellipse at 50% 5%,#12365b 0,#091d35 35%,#040b17 78%);
 }
@@ -50,6 +47,7 @@ to{opacity:1;transform:translateY(0)}
 }
 @keyframes shine{0%{background-position:0%}100%{background-position:200%}}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #00d5a400}}
+
 .topbar{
 position:sticky;top:0;z-index:4;display:flex;align-items:center;
 justify-content:space-between;gap:12px;padding:15px 22px;
@@ -59,14 +57,18 @@ backdrop-filter:blur(18px);box-shadow:0 8px 30px #0004;
 .brand{display:flex;align-items:center;gap:13px}
 .logo{
 width:55px;height:55px;display:grid;place-items:center;
-position:relative;flex:none;border-radius:18px;
+position:relative;flex:none;border-radius:18px;overflow:hidden;
 background:linear-gradient(145deg,#078cff,#00c8e8);
-font-size:34px;font-weight:1000;box-shadow:0 8px 26px #008cff55;
+box-shadow:0 8px 26px #008cff55;
+}
+.logo img{
+width:100%;height:100%;object-fit:cover;
+border-radius:inherit;display:block;
 }
 .logo:after{
 content:"";position:absolute;inset:-5px;
 border:1px solid #00dce755;border-radius:22px;
-animation:rotate 18s linear infinite;
+animation:rotate 18s linear infinite;pointer-events:none;
 }
 .brand-title{font-size:19px;font-weight:1000;letter-spacing:2px}
 .brand-sub{font-size:9px;color:var(--cyan);letter-spacing:3.5px;margin-top:5px}
@@ -76,6 +78,7 @@ background:#0b1d31;color:#c7d5e7;font-size:10px;white-space:nowrap;
 }
 .store-status b{color:var(--green);animation:pulse 2s infinite}
 .store-status strong{color:var(--cyan);margin-left:6px}
+
 main{
 position:relative;z-index:1;width:min(100%,760px);
 margin:auto;padding:55px 22px 45px;
@@ -184,9 +187,10 @@ font-size:12px;font-weight:1000;letter-spacing:.8px;cursor:pointer;
 .get-key{margin-top:10px;background:#102d41;border:1px solid #1d6577;color:var(--cyan)}
 .cancel{margin-top:8px;background:transparent;color:#8799ae}
 .modal-message{min-height:18px;text-align:center;color:#ff91ad;font-size:11px;margin-top:10px}
+
 @media(max-width:500px){
 .topbar{padding:13px 15px}
-.logo{width:49px;height:49px;font-size:30px}
+.logo{width:49px;height:49px}
 .brand-title{font-size:16px}
 .brand-sub{font-size:8px;letter-spacing:3px}
 .store-status{font-size:8px;padding:9px 10px}
@@ -212,7 +216,9 @@ main{padding:43px 17px 38px}
 <body>
 <header class="topbar">
 <div class="brand">
-<div class="logo">A</div>
+<div class="logo">
+<img src="logo.png" alt="AYASH Logo">
+</div>
 <div>
 <div class="brand-title">AYASH</div>
 <div class="brand-sub">PANELS STORE</div>
@@ -273,13 +279,8 @@ box.textContent = message;
 $("panelList").replaceChildren(box);
 }
 
-/* Validate and read the tutorial URL belonging to this app */
 function getTutorialUrl(panel){
-const raw =
-panel?.tutorial_url ??
-panel?.tutorialUrl ??
-"";
-
+const raw = panel?.tutorial_url ?? panel?.tutorialUrl ?? "";
 const value = String(raw).trim();
 
 if(!value || value.toLowerCase() === "null" || value.toLowerCase() === "undefined"){
@@ -288,29 +289,21 @@ return "";
 
 try{
 const url = new URL(value);
-
-if(url.protocol !== "https:" && url.protocol !== "http:"){
-return "";
-}
-
+if(url.protocol !== "https:" && url.protocol !== "http:") return "";
 return url.href;
 }catch(error){
 console.warn("Invalid tutorial URL for:",panel?.name,error);
 return "";
 }
-
-/* Open the exact URL saved for the selected app */
 }
 
 function openTutorial(url){
 if(!url) return;
-
 const link = document.createElement("a");
 link.href = url;
 link.target = "_blank";
 link.rel = "noopener noreferrer";
 link.style.display = "none";
-
 document.body.appendChild(link);
 link.click();
 link.remove();
@@ -321,15 +314,10 @@ $("onlineStatus").textContent = "CONNECTING";
 showEmpty("Loading published panels...");
 
 try{
-const response = await fetch(API + "/api/apps",{
-method:"GET",
-cache:"no-store"
-});
-
+const response = await fetch(API + "/api/apps",{method:"GET",cache:"no-store"});
 if(!response.ok) throw new Error("Server returned " + response.status);
 
 const data = await response.json();
-
 if(!Array.isArray(data.apps)) throw new Error("Invalid store response");
 
 allPanels = data.apps;
@@ -346,17 +334,12 @@ console.error(error);
 
 function renderPanels(){
 const query = $("search").value.trim().toLowerCase();
-
 const panels = allPanels.filter(panel =>
-[
-panel.name || "",
-panel.version || "",
-panel.description || ""
-].join(" ").toLowerCase().includes(query)
+[panel.name || "",panel.version || "",panel.description || ""]
+.join(" ").toLowerCase().includes(query)
 );
 
 $("count").textContent = panels.length + " PANELS";
-
 const list = $("panelList");
 list.replaceChildren();
 
@@ -379,19 +362,16 @@ if(panel.icon_url){
 const img = document.createElement("img");
 img.src = panel.icon_url;
 img.alt = panel.name || "Panel";
-
 img.onerror = ()=>{
 img.remove();
 icon.textContent = (panel.name || "A").charAt(0).toUpperCase();
 };
-
 icon.appendChild(img);
 }else{
 icon.textContent = (panel.name || "A").charAt(0).toUpperCase();
 }
 
 const info = document.createElement("div");
-
 const name = document.createElement("div");
 name.className = "panel-name";
 name.textContent = panel.name || "Unnamed Panel";
@@ -416,7 +396,6 @@ download.className = "download";
 download.textContent = "↓  DOWNLOAD";
 download.addEventListener("click",()=>openKeyModal(panel));
 
-/* Dynamic tutorial button for each individual app */
 const tutorial = document.createElement("button");
 tutorial.className = "tutorial";
 tutorial.type = "button";
@@ -427,10 +406,7 @@ if(tutorialUrl){
 tutorial.textContent = "HOW TO USE ↗";
 tutorial.disabled = false;
 tutorial.classList.add("active");
-
-tutorial.addEventListener("click",()=>{
-openTutorial(tutorialUrl);
-});
+tutorial.addEventListener("click",()=>openTutorial(tutorialUrl));
 }else{
 tutorial.textContent = "HOW TO USE · COMING SOON";
 tutorial.disabled = true;
@@ -449,7 +425,6 @@ $("modalMessage").style.color = "#ff91ad";
 $("verifyBtn").disabled = false;
 $("verifyBtn").textContent = "VERIFY & DOWNLOAD";
 $("keyModal").classList.add("open");
-
 setTimeout(()=>$("accessKey").focus(),100);
 }
 
@@ -495,10 +470,7 @@ msg.style.color = "#00d5a4";
 msg.textContent = "Key verified. Starting download...";
 
 const downloadUrl = selectedPanel.apk_url;
-
-setTimeout(()=>{
-window.location.assign(downloadUrl);
-},700);
+setTimeout(()=>{window.location.assign(downloadUrl);},700);
 
 }catch(error){
 msg.style.color = "#ff91ad";
